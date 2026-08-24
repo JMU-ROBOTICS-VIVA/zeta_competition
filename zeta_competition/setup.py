@@ -4,22 +4,28 @@ import os
 
 package_name = 'zeta_competition'
 
-# model_data_files = []
-# for cur_dir, _, files in os.walk('models'):
-#     to = 'share/' + package_name + '/' + cur_dir + "/"
-#     model_data_files.append((to, [cur_dir + "/" + f for f in files]))
+
+model_data_files = []
+for cur_dir, _, files in os.walk('models'):
+    if files:
+        to = 'share/' + package_name + '/' + cur_dir
+        model_data_files.append(
+            (to, [os.path.join(cur_dir, f) for f in files])
+        )
 
 data_files=[
     ('share/ament_index/resource_index/packages',
      ['resource/' + package_name]),
     ('share/' + package_name, ['package.xml']),
     ('share/' + package_name + '/launch/', glob('launch/*.launch.py')),
-    ('share/' + package_name + '/worlds/', glob('worlds/*.world')),
+    ('share/' + package_name + '/worlds/', 
+        glob('worlds/*.world') + glob('worlds/*.sdf')),
     ('share/' + package_name + '/maps/', glob('maps/*.yaml')),
     ('share/' + package_name + '/config/', glob('config/*.yaml')),
     ('share/' + package_name + '/config/', glob('config/*.csv')),
     ('share/' + package_name + '/rviz/', glob('rviz/*.rviz')),
-    ('share/' + package_name + '/maps/', glob('maps/*.pgm'))]
+    ('share/' + package_name + '/maps/', glob('maps/*.pgm'))] + model_data_files
+
 #print(data_files)
 
 setup(
