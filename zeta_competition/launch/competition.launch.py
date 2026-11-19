@@ -58,6 +58,20 @@ def generate_launch_description():
     ld = LaunchDescription([
         DeclareLaunchArgument('map', default_value=default_map_path),
         DeclareLaunchArgument('initial_pose', default_value=default_pose),
+        DeclareLaunchArgument(
+            'initialize_pose', default_value='true',
+            choices=['true', 'false'],
+            description='Run the Zeta initial-pose setter (disable on a real robot)'
+        ),
+        DeclareLaunchArgument(
+            'aruco_image_topic', default_value='/oakd/rgb/preview/image_raw'
+        ),
+        DeclareLaunchArgument(
+            'aruco_camera_info_topic', default_value='/oakd/rgb/preview/camera_info'
+        ),
+        DeclareLaunchArgument(
+            'aruco_camera_frame', default_value='oakd_rgb_camera_optical_frame'
+        ),
         DeclareLaunchArgument('scoring', default_value='false'),
         DeclareLaunchArgument('ground_truth', default_value=os.path.join(this_path, 'config/default_victims.csv')),
 
@@ -72,9 +86,9 @@ def generate_launch_description():
             executable="aruco_node",
             output="screen",
             parameters=[{'use_sim_time': LaunchConfiguration('use_sim_time'),
-                         'image_topic': '/oakd/rgb/preview/image_raw',
-                         'camera_frame': 'oakd_rgb_camera_optical_frame',
-                         'camera_info_topic': '/oakd/rgb/preview/camera_info'}]
+                         'image_topic': LaunchConfiguration('aruco_image_topic'),
+                         'camera_frame': LaunchConfiguration('aruco_camera_frame'),
+                         'camera_info_topic': LaunchConfiguration('aruco_camera_info_topic')}]
         ),
 
         # START NAV SYSTEM - (NOW LAUNCHED WITH SIMULATOR, NOT HERE)
@@ -91,7 +105,8 @@ def generate_launch_description():
             package="zeta_competition",
             executable="set_initial_pose",
             output="screen",
-            parameters=[LaunchConfiguration('initial_pose')]
+            parameters=[LaunchConfiguration('initial_pose')],
+            condition=IfCondition(LaunchConfiguration('initialize_pose'))
         ),
 
         # Start the reporting button

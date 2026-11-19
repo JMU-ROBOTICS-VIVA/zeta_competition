@@ -1,24 +1,19 @@
 <sdf version='1.10'>
   <world name='default'>
 
-    <physics name="default_world_physics" type="ode">
-      <max_time_step>0.3</max_time_step>
-      <real_time_factor>1</real_time_factor>
-      <real_time_update_rate>300</real_time_update_rate>
+    <!-- One physics profile for Gazebo Harmonic; preserve 1 ms time step. -->
+    <physics name="default_physics" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
     </physics>
 
-    <gravity>0 0 -9.8000000000000007</gravity>
+<gravity>0 0 -9.8000000000000007</gravity>
     <magnetic_field>6.0000000000000002e-06 2.3e-05 -4.1999999999999998e-05</magnetic_field>
     <atmosphere type='adiabatic'/>
-    <physics name='default_physics' default='false' type='ode'>
-      <max_step_size>0.001</max_step_size>
-      <real_time_factor>1</real_time_factor>
-      <real_time_update_rate>1000</real_time_update_rate>
-    </physics>
-    <scene>
+<scene>
       <ambient>0.400000006 0.400000006 0.400000006 1</ambient>
       <background>0.699999988 0.699999988 0.699999988 1</background>
-      <shadows>true</shadows>
+      <shadows>false</shadows>
     </scene>
     <audio>
       <device>default</device>
@@ -31,201 +26,92 @@
       <elevation>0</elevation>
       <heading_deg>0</heading_deg>
     </spherical_coordinates>
-    <state world_name='default'>
-      <sim_time>959 851000000</sim_time>
-      <real_time>71 471619637</real_time>
-      <wall_time>1604518463 745219464</wall_time>
-      <iterations>67475</iterations>
-      <model name='Start Zone'>
-        <pose>2.4656699999999998 -0.132775 0 0 0 0</pose>
-        <scale>1 1 1</scale>
-        <link name='view1_link'>
-          <pose>2.4656699999999998 -0.132775 0 0 0 0</pose>
-          <velocity>0 0 0 0 0 0</velocity>
-          <acceleration>0 0 0 0 0 0</acceleration>
-          <wrench>0 0 0 0 0 0</wrench>
-        </link>
-      </model>
-      <model name='Victim 1'>
-        <pose>-1.54176 0.469752 0 0 0 2.3981499999999998</pose>
-        <scale>1 1 1</scale>
-        <link name='robot_link'>
-          <pose>-1.54176 0.469752 0.29999999999999999 0 0 2.3981499999999998</pose>
-          <velocity>0 0 0 0 0 0</velocity>
-          <acceleration>0 0 0 0 0 0</acceleration>
-          <wrench>0 0 0 0 0 0</wrench>
-        </link>
-      </model>
-      <model name='Victim 2'>
-        <pose>0.21859200000000001 -0.078670000000000004 0 0 0 0</pose>
-        <scale>1 1 1</scale>
-        <link name='robot_link'>
-          <pose>0.21859200000000001 -0.078670000000000004 0.29999999999999999 0 0 0</pose>
-          <velocity>0 0 0 0 0 0</velocity>
-          <acceleration>0 0 0 0 0 0</acceleration>
-          <wrench>0 0 0 0 0 0</wrench>
-        </link>
-      </model>
-      <model name='Victim 3'>
-        <pose>-3.2012999999999998 -2.5744799999999999 0 0 0 0.76322100000000004</pose>
-        <scale>1 1 1</scale>
-        <link name='robot_link'>
-          <pose>-3.2012999999999998 -2.5744799999999999 0.29999999999999999 0 0 0.76322100000000004</pose>
-          <velocity>0 0 0 0 0 0</velocity>
-          <acceleration>0 0 0 0 0 0</acceleration>
-          <wrench>0 0 0 0 0 0</wrench>
-        </link>
-      </model>
-      <model name='Victim 4'>
-        <pose>-2.8923000000000001 -2.8949199999999999 0 0 0 0.75857300000000005</pose>
-        <scale>1 1 1</scale>
-        <link name='robot_link'>
-          <pose>-2.8923000000000001 -2.8949199999999999 0.29999999999999999 0 0 0.75857300000000005</pose>
-          <velocity>0 0 0 0 0 0</velocity>
-          <acceleration>0 0 0 0 0 0</acceleration>
-          <wrench>0 0 0 0 0 0</wrench>
-        </link>
-      </model>
-      <model name='View 1'>
-        <pose>-0.72457499999999997 -4.72804 1.5947499999999999 0 0 0</pose>
-        <scale>1 1 1</scale>
-        <link name='view1_link'>
-          <pose>-0.72457499999999997 -4.72804 1.5947499999999999 0 0 0</pose>
-          <velocity>0 0 0 0 0 0</velocity>
-          <acceleration>0 0 0 0 0 0</acceleration>
-          <wrench>0 0 0 0 0 0</wrench>
-        </link>
-      </model>
-      <model name='View 1_0'>
-        <pose>-5.35459 -0.27817999999999998 1.51532 0 0 -1.5710199999999999</pose>
-        <scale>1 1 1</scale>
-        <link name='view1_link'>
-          <pose>-5.35459 -0.27817999999999998 1.51532 0 0 -1.5710199999999999</pose>
-          <velocity>0 0 0 0 0 0</velocity>
-          <acceleration>0 0 0 0 0 0</acceleration>
-          <wrench>0 0 0 0 0 0</wrench>
-        </link>
-      </model>
-      <model name='ground_plane'>
-        <pose>0 0 0 0 0 0</pose>
-        <scale>1 1 1</scale>
-        <link name='link'>
-          <pose>0 0 0 0 0 0</pose>
-          <velocity>0 0 0 0 0 0</velocity>
-          <acceleration>0 0 0 0 0 0</acceleration>
-          <wrench>0 0 0 0 0 0</wrench>
-        </link>
-      </model>
-      <model name='room'>
-        <pose>-0.22644 -0.70424100000000001 0 0 0 0</pose>
-        <scale>1 1 1</scale>
-        <link name='Wall_18'>
-          <pose>-3.9649800000000002 -0.10556 0 0 0 -1.5708</pose>
-          <velocity>0 0 0 0 0 0</velocity>
-          <acceleration>0 0 0 0 0 0</acceleration>
-          <wrench>0 0 0 0 0 0</wrench>
-        </link>
-        <link name='Wall_19'>
-          <pose>-3.3109099999999998 -2.8096299999999998 0 0 0 -0.78539799999999993</pose>
-          <velocity>0 0 0 0 0 0</velocity>
-          <acceleration>0 0 0 0 0 0</acceleration>
-          <wrench>0 0 0 0 0 0</wrench>
-        </link>
-        <link name='Wall_20'>
-          <pose>-0.73183399999999998 -3.4637099999999998 0 0 0 0</pose>
-          <velocity>0 0 0 0 0 0</velocity>
-          <acceleration>0 0 0 0 0 0</acceleration>
-          <wrench>0 0 0 0 0 0</wrench>
-        </link>
-        <link name='Wall_21'>
-          <pose>1.1931700000000001 -2.28871 0 0 0 1.5708</pose>
-          <velocity>0 0 0 0 0 0</velocity>
-          <acceleration>0 0 0 0 0 0</acceleration>
-          <wrench>0 0 0 0 0 0</wrench>
-        </link>
-        <link name='Wall_22'>
-          <pose>2.3681700000000001 -1.11371 0 0 0 0</pose>
-          <velocity>0 0 0 0 0 0</velocity>
-          <acceleration>0 0 0 0 0 0</acceleration>
-          <wrench>0 0 0 0 0 0</wrench>
-        </link>
-        <link name='Wall_23'>
-          <pose>3.5431699999999999 -0.18870799999999999 0 0 0 1.5708</pose>
-          <velocity>0 0 0 0 0 0</velocity>
-          <acceleration>0 0 0 0 0 0</acceleration>
-          <wrench>0 0 0 0 0 0</wrench>
-        </link>
-        <link name='Wall_24'>
-          <pose>1.9931700000000001 0.73628899999999997 0 0 0 3.1415899999999999</pose>
-          <velocity>0 0 0 0 0 0</velocity>
-          <acceleration>0 0 0 0 0 0</acceleration>
-          <wrench>0 0 0 0 0 0</wrench>
-        </link>
-        <link name='Wall_25'>
-          <pose>0.443166 1.4112899999999999 0 0 0 1.5708</pose>
-          <velocity>0 0 0 0 0 0</velocity>
-          <acceleration>0 0 0 0 0 0</acceleration>
-          <wrench>0 0 0 0 0 0</wrench>
-        </link>
-        <link name='Wall_26'>
-          <pose>-1.73183 2.08629 0 0 0 3.1415899999999999</pose>
-          <velocity>0 0 0 0 0 0</velocity>
-          <acceleration>0 0 0 0 0 0</acceleration>
-          <wrench>0 0 0 0 0 0</wrench>
-        </link>
-        <link name='Wall_28'>
-          <pose>-0.81311599999999995 -1.5803400000000001 0 0 0 -2.3561899999999998</pose>
-          <velocity>0 0 0 0 0 0</velocity>
-          <acceleration>0 0 0 0 0 0</acceleration>
-          <wrench>0 0 0 0 0 0</wrench>
-        </link>
-        <link name='Wall_29'>
-          <pose>-0.90150399999999997 -2.0929899999999999 0 0 0 -0.78539799999999993</pose>
-          <velocity>0 0 0 0 0 0</velocity>
-          <acceleration>0 0 0 0 0 0</acceleration>
-          <wrench>0 0 0 0 0 0</wrench>
-        </link>
-        <link name='Wall_30'>
-          <pose>-0.38885199999999998 -2.0045999999999999 0 0 0 0.78539799999999993</pose>
-          <velocity>0 0 0 0 0 0</velocity>
-          <acceleration>0 0 0 0 0 0</acceleration>
-          <wrench>0 0 0 0 0 0</wrench>
-        </link>
-        <link name='Wall_31'>
-          <pose>-0.30046400000000001 -1.4919500000000001 0 0 0 2.3561899999999998</pose>
-          <velocity>0 0 0 0 0 0</velocity>
-          <acceleration>0 0 0 0 0 0</acceleration>
-          <wrench>0 0 0 0 0 0</wrench>
-        </link>
-        <link name='Wall_33'>
-          <pose>-2.59619 0.41252899999999998 0 0 0 -1.5708</pose>
-          <velocity>0 0 0 0 0 0</velocity>
-          <acceleration>0 0 0 0 0 0</acceleration>
-          <wrench>0 0 0 0 0 0</wrench>
-        </link>
-        <link name='Wall_34'>
-          <pose>-1.92119 0.11253100000000001 0 0 0 0</pose>
-          <velocity>0 0 0 0 0 0</velocity>
-          <acceleration>0 0 0 0 0 0</acceleration>
-          <wrench>0 0 0 0 0 0</wrench>
-        </link>
-        <link name='Wall_35'>
-          <pose>-1.2461899999999999 0.41252899999999998 0 0 0 1.5708</pose>
-          <velocity>0 0 0 0 0 0</velocity>
-          <acceleration>0 0 0 0 0 0</acceleration>
-          <wrench>0 0 0 0 0 0</wrench>
-        </link>
-      </model>
-      <light name='sun'>
-        <pose>0 0 10 0 0 0</pose>
-      </light>
-    </state>
-    <gui fullscreen='false'>
-      <camera name='user_camera'>
-        <pose>-0.98574300000000004 -0.79368499999999997 19.117599999999999 4.1000000103984713e-05 1.5698000000002021 1.5722500000000694</pose>
-        <view_controller>orbit</view_controller>
-        <projection_type>perspective</projection_type>
-      </camera>
+<gui fullscreen="false">
+      <!-- Gazebo Harmonic GUI: maintain a top-down camera and enable Follow. -->
+      <plugin filename="MinimalScene" name="3D View">
+        <gz-gui>
+          <title>3D View</title>
+          <property type="bool" key="showTitleBar">false</property>
+          <property type="string" key="state">docked</property>
+        </gz-gui>
+        <engine>ogre2</engine>
+        <scene>scene</scene>
+        <camera_pose>-0.985743 -0.793685 19.1176 0.000041 1.5698 1.57225</camera_pose>
+      </plugin>
+      <plugin filename="GzSceneManager" name="Scene Manager">
+        <gz-gui>
+          <property key="state" type="string">floating</property>
+          <property key="width" type="double">5</property>
+          <property key="height" type="double">5</property>
+          <property key="showTitleBar" type="bool">false</property>
+        </gz-gui>
+      </plugin>
+      <plugin filename="InteractiveViewControl" name="Interactive view control">
+        <gz-gui>
+          <property key="state" type="string">floating</property>
+          <property key="width" type="double">5</property>
+          <property key="height" type="double">5</property>
+          <property key="showTitleBar" type="bool">false</property>
+        </gz-gui>
+      </plugin>
+      <plugin filename="EntityContextMenuPlugin" name="Entity context menu">
+        <gz-gui>
+          <property key="state" type="string">floating</property>
+          <property key="width" type="double">5</property>
+          <property key="height" type="double">5</property>
+          <property key="showTitleBar" type="bool">false</property>
+        </gz-gui>
+      </plugin>
+      <plugin filename="CameraTracking" name="Camera Tracking">
+        <gz-gui>
+          <property key="state" type="string">floating</property>
+          <property key="width" type="double">5</property>
+          <property key="height" type="double">5</property>
+          <property key="showTitleBar" type="bool">false</property>
+        </gz-gui>
+      </plugin>
+      <plugin filename="SelectEntities" name="Select Entities">
+        <gz-gui>
+          <property key="state" type="string">floating</property>
+          <property key="width" type="double">5</property>
+          <property key="height" type="double">5</property>
+          <property key="showTitleBar" type="bool">false</property>
+        </gz-gui>
+      </plugin>
+      <plugin filename="EntityTree" name="Entity tree">
+        <gz-gui>
+          <property type="string" key="state">docked_collapsed</property>
+        </gz-gui>
+      </plugin>
+      <plugin filename="WorldControl" name="World control">
+        <gz-gui>
+          <title>World control</title>
+          <property type="bool" key="showTitleBar">false</property>
+          <property type="bool" key="resizable">false</property>
+          <property type="double" key="height">72</property>
+          <property type="string" key="state">floating</property>
+          <anchors target="3D View">
+            <line own="left" target="left"/>
+            <line own="bottom" target="bottom"/>
+          </anchors>
+        </gz-gui>
+        <play_pause>true</play_pause>
+        <step>true</step>
+        <use_event>true</use_event>
+      </plugin>
+      <plugin filename="WorldStats" name="World stats">
+        <gz-gui>
+          <title>World stats</title>
+          <property type="bool" key="showTitleBar">false</property>
+          <property type="bool" key="resizable">false</property>
+          <property type="string" key="state">floating</property>
+          <anchors target="3D View">
+            <line own="right" target="right"/>
+            <line own="bottom" target="bottom"/>
+          </anchors>
+        </gz-gui>
+        <real_time_factor>true</real_time_factor>
+      </plugin>
     </gui>
     <model name='ground_plane'>
       <static>true</static>
@@ -2148,7 +2034,7 @@
     </model>
     <light name='sun' type='directional'>
       <pose>0 0 10 0 0 0</pose>
-      <cast_shadows>true</cast_shadows>
+      <cast_shadows>false</cast_shadows>
       <intensity>1</intensity>
       <direction>-0.5 0.10000000000000001 -0.90000000000000002</direction>
       <diffuse>0.800000012 0.800000012 0.800000012 1</diffuse>

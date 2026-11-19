@@ -1,15 +1,28 @@
+from pathlib import Path
+
 from ament_index_python.packages import get_package_share_directory
 
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import PathJoinSubstitution
+from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 
 
 def generate_launch_description():
 
     pkg_zeta = get_package_share_directory('zeta_competition')
     pkg_jmu_tb4 = get_package_share_directory('jmu_tb4_cs354')
+
+    # Prefer project-specific view files once installed, otherwise preserve
+    # the existing JMU defaults. This allows upgrades before custom views exist.
+    zeta_gui = Path(pkg_zeta) / 'gui' / 'zeta.gui.config'
+    zeta_rviz = Path(pkg_zeta) / 'rviz' / 'zeta.rviz'
+    default_gui = str(zeta_gui) if zeta_gui.is_file() else str(
+        Path(pkg_jmu_tb4) / 'gui' / 'cs354.gui.config'
+    )
+    default_rviz = str(zeta_rviz) if zeta_rviz.is_file() else str(
+        Path(pkg_jmu_tb4) / 'rviz' / 'map.rviz'
+    )
 
     # Zeta-specific resources
     world_file = PathJoinSubstitution([
@@ -58,18 +71,28 @@ def generate_launch_description():
             'z': '0.03',
             'yaw': '-3.1415926',
 
-            # Student-friendly display
+            # Project-specific views, with safe CS354 fallbacks.
             'rviz': 'true',
+            'gui_config': LaunchConfiguration('gui_config'),
+            'rviz_config': LaunchConfiguration('rviz_config'),
 
-            'map': map_file,
+            'map_yaml': map_file,
             'localization': 'true',
             'slam': 'false',
             'nav2': 'true',
-
+            'map': 'true',
             'use_sim_time': 'true',
         }.items()
     )
 
     return LaunchDescription([
-        simulation
+        DeclareLaunchArgument(
+            'gui_config', default_value=default_gui,
+            description='Gazebo GUI configuration for Zeta Rescue'
+        ),
+        DeclareLaunchArgument(
+            'rviz_config', default_value=default_rviz,
+            description='RViz configuration for Zeta Rescue'
+        ),
+        simulation,
     ])
