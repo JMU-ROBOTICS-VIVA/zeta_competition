@@ -24,6 +24,7 @@ data_files=[
     ('share/' + package_name + '/config/', glob('config/*.yaml')),
     ('share/' + package_name + '/config/', glob('config/*.csv')),
     ('share/' + package_name + '/rviz/', glob('rviz/*.rviz')),
+    ('share/' + package_name + '/gui/', glob('gui/*.config')),
     ('share/' + package_name + '/maps/', glob('maps/*.pgm'))] + model_data_files
 
 #print(data_files)

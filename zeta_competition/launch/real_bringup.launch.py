@@ -172,7 +172,7 @@ def _setup(context):
 
 def generate_launch_description():
     pkg = Path(get_package_share_directory('zeta_competition'))
-    upstream = Path(get_package_share_directory('turtlebot4_navigation'))
+    jmu_nav = Path(get_package_share_directory('jmu_tb4_cs354'))
     return LaunchDescription([
         DeclareLaunchArgument(
             'namespace', default_value=EnvironmentVariable('ROBOT_NAMESPACE', default_value=''),
@@ -181,8 +181,8 @@ def generate_launch_description():
         DeclareLaunchArgument('map', description='Absolute path of the physical occupancy-map YAML'),
         DeclareLaunchArgument(
             'nav2_params_file',
-            default_value=str(upstream / 'config' / 'nav2.yaml'),
-            description='Optional team Nav2 YAML; default is existing TurtleBot4 YAML',
+            default_value=str(jmu_nav / 'config' / 'nav2.yaml'),
+            description='Optional custom Nav2 YAML; defaults to JMU CS354 configuration',
         ),
         DeclareLaunchArgument('x', default_value='', description='Initial map x in meters; supply with y and yaw'),
         DeclareLaunchArgument('y', default_value='', description='Initial map y in meters; supply with x and yaw'),
