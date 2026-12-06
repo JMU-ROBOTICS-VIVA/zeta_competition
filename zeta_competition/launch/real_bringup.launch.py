@@ -134,6 +134,13 @@ def _setup(context):
         ],
     )
 
+    # The relay runs on the workstation, outside the Nav2 DDS scope.
+    relay = IncludeLaunchDescription(
+        _launch_file('zeta_competition', 'camera_relay.launch.py'),
+        condition=IfCondition(LaunchConfiguration('camera_relay')),
+        launch_arguments={'namespace': namespace}.items(),
+    )
+
     # The gate inherits the normal workstation DDS environment. It only
     # observes TF; it never publishes a pose, TF or robot velocity.
     gate = ExecuteProcess(
@@ -166,7 +173,7 @@ def _setup(context):
 
     return [
         RegisterEventHandler(OnProcessExit(target_action=gate, on_exit=start_navigation)),
-        pose_log, localization, rviz, gate,
+        pose_log, localization, rviz, relay, gate,
     ]
 
 
@@ -190,6 +197,10 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'initial_pose_file', default_value='',
             description='Optional instructor YAML with x, y, yaw (alternative to CLI pose)',
+        ),
+        DeclareLaunchArgument(
+            'camera_relay', default_value='true', choices=['true', 'false'],
+            description='Relay compressed RGB images locally on the workstation',
         ),
         DeclareLaunchArgument('rviz', default_value='true', choices=['true', 'false']),
         DeclareLaunchArgument('rviz_config', default_value=str(pkg / 'rviz' / 'zeta.rviz')),

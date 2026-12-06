@@ -4,8 +4,9 @@ from ament_index_python.packages import get_package_share_directory
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
+from launch.substitutions import EnvironmentVariable, LaunchConfiguration, PathJoinSubstitution
 
 
 def generate_launch_description():
@@ -52,6 +53,9 @@ def generate_launch_description():
     simulation = IncludeLaunchDescription(
         PythonLaunchDescriptionSource([tb4_sim_launch]),
         launch_arguments={
+            # Use the same namespace for simulation and the camera relay.
+            'namespace': LaunchConfiguration('namespace'),
+
             # Zeta world
             'world': world_file,
 
@@ -85,7 +89,24 @@ def generate_launch_description():
         }.items()
     )
 
+    relay = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource([
+            PathJoinSubstitution([pkg_zeta, 'launch', 'camera_relay.launch.py'])
+        ]),
+        condition=IfCondition(LaunchConfiguration('camera_relay')),
+        launch_arguments={'namespace': LaunchConfiguration('namespace')}.items(),
+    )
+
     return LaunchDescription([
+        DeclareLaunchArgument(
+            'namespace',
+            default_value=EnvironmentVariable('ROBOT_NAMESPACE', default_value='/robotsim1'),
+            description='Simulator robot namespace',
+        ),
+        DeclareLaunchArgument(
+            'camera_relay', default_value='true', choices=['true', 'false'],
+            description='Relay compressed RGB images locally on the workstation',
+        ),
         DeclareLaunchArgument(
             'gui_config', default_value=default_gui,
             description='Gazebo GUI configuration for Zeta Rescue'
@@ -95,4 +116,5 @@ def generate_launch_description():
             description='RViz configuration for Zeta Rescue'
         ),
         simulation,
+        relay,
     ])
