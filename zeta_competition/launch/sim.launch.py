@@ -3,7 +3,7 @@ from pathlib import Path
 from ament_index_python.packages import get_package_share_directory
 
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.actions import DeclareLaunchArgument, GroupAction, IncludeLaunchDescription
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import EnvironmentVariable, LaunchConfiguration, PathJoinSubstitution
@@ -100,6 +100,25 @@ def generate_launch_description():
         launch_arguments={'namespace': LaunchConfiguration('namespace')}.items(),
     )
 
+    # Exactly one report-button or scoring GUI, managed by this bringup.
+    competition = GroupAction(
+        scoped=True,
+        forwarding=True,
+        actions=[
+            IncludeLaunchDescription(
+                PythonLaunchDescriptionSource([
+                    PathJoinSubstitution([pkg_zeta, 'launch', 'competition.launch.py'])
+                ]),
+                launch_arguments={
+                    'namespace': LaunchConfiguration('namespace'),
+                    'use_sim_time': 'true',
+                    'scoring': LaunchConfiguration('scoring'),
+                    'ground_truth': LaunchConfiguration('ground_truth'),
+                }.items(),
+            ),
+        ],
+    )
+
     return LaunchDescription([
         DeclareLaunchArgument(
             'namespace',
@@ -119,6 +138,14 @@ def generate_launch_description():
             description='HD RGB camera frame rate in Hz',
         ),
         DeclareLaunchArgument(
+            'scoring', default_value='false', choices=['true', 'false'],
+            description='Show judge scoring and scoring RViz instead of the simple report button',
+        ),
+        DeclareLaunchArgument(
+            'ground_truth', default_value='',
+            description='Optional judge CSV of map-frame victim positions; default is the practice world',
+        ),
+        DeclareLaunchArgument(
             'camera_relay', default_value='true', choices=['true', 'false'],
             description='Relay compressed RGB images locally on the workstation',
         ),
@@ -132,4 +159,5 @@ def generate_launch_description():
         ),
         simulation,
         relay,
+        competition,
     ])

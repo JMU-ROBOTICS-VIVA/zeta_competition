@@ -14,7 +14,7 @@ import numpy as np
 
 from sensor_msgs.msg import Image
 from zeta_competition_interfaces.msg import Victim
-from rclpy.duration import Duration
+from rclpy.clock import Clock, ClockType
 from std_msgs.msg import Empty
 
 
@@ -28,15 +28,18 @@ class ReportButton(rclpy.node.Node):
 
         group = rclpy.callback_groups.ReentrantCallbackGroup()
 
-        self.create_subscription(Victim, 'victim',
+        self.create_subscription(Victim, '/victim',
                                  self.victim_callback, 10,
                                  callback_group=group)
-        self.timer = self.create_timer(.1, self.run, callback_group=group)
+        # The judge GUI must start even if the simulator is paused.
+        self.timer = self.create_timer(
+            .1, self.run, callback_group=group,
+            clock=Clock(clock_type=ClockType.STEADY_TIME))
 
-        self.image_pub = self.create_publisher(Image, 'victim_image', 10)
-        self.victim_pub = self.create_publisher(Marker, 'victim_estimate', 10)
-        self.truth_pub = self.create_publisher(MarkerArray, 'victims_true', 10)
-        self.request_pub = self.create_publisher(Empty, 'report_requested', 10)
+        self.image_pub = self.create_publisher(Image, '/victim_image', 10)
+        self.victim_pub = self.create_publisher(Marker, '/victim_estimate', 10)
+        self.truth_pub = self.create_publisher(MarkerArray, '/victims_true', 10)
+        self.request_pub = self.create_publisher(Empty, '/report_requested', 10)
 
         self.true_victims = self.read_csv_file(true_file)
 
@@ -169,16 +172,13 @@ class ReportButton(rclpy.node.Node):
                            ident=0, color=(1., 0., 0.), scale=.25):
         """ Create a sphere marker message at the indicated position. """
         marker = Marker()
-        # go back in time a bit...
-        dur = Duration(nanoseconds=100000000)
-        now = self.get_clock().now()
-        stamp = now - dur
-        marker.header.stamp = stamp.to_msg()
+        # These markers are already in the map frame. No historical TF needed.
         marker.header.frame_id = 'map'
         marker.ns = 'spheres'
         marker.id = ident
         marker.type = marker.SPHERE
         marker.action = marker.ADD
+        marker.pose.orientation.w = 1.0
         marker.pose.position.x = x
         marker.pose.position.y = y
         marker.pose.position.z = z

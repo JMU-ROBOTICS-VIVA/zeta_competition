@@ -89,6 +89,8 @@ def _setup(context):
 
     map_yaml = required_file('map')
     nav_params = required_file('nav2_params_file')
+    # Reject a missing physical ground-truth file before launching processes.
+    ground_truth = required_file('ground_truth') if value('scoring') == 'true' else ''
     pose = _initial_pose(value)
     localization_args = {
         'namespace': namespace, 'use_sim_time': 'false', 'map': map_yaml,
@@ -149,6 +151,23 @@ def _setup(context):
         launch_arguments={'namespace': namespace}.items(),
     )
 
+    # Keep judge tooling outside the localization and Nav2 DDS scopes.
+    competition = GroupAction(
+        scoped=True,
+        forwarding=True,
+        actions=[
+            IncludeLaunchDescription(
+                _launch_file('zeta_competition', 'competition.launch.py'),
+                launch_arguments={
+                    'namespace': namespace,
+                    'use_sim_time': 'false',
+                    'scoring': value('scoring'),
+                    'ground_truth': ground_truth,
+                }.items(),
+            ),
+        ],
+    )
+
     # The gate inherits the normal workstation DDS environment. It only
     # observes TF; it never publishes a pose, TF or robot velocity.
     gate = ExecuteProcess(
@@ -181,7 +200,7 @@ def _setup(context):
 
     return [
         RegisterEventHandler(OnProcessExit(target_action=gate, on_exit=start_navigation)),
-        pose_log, localization, rviz, relay, gate,
+        pose_log, localization, rviz, relay, competition, gate,
     ]
 
 
@@ -205,6 +224,14 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'initial_pose_file', default_value='',
             description='Optional instructor YAML with x, y, yaw (alternative to CLI pose)',
+        ),
+        DeclareLaunchArgument(
+            'scoring', default_value='false', choices=['true', 'false'],
+            description='Show judge scoring and scoring RViz instead of the simple report button',
+        ),
+        DeclareLaunchArgument(
+            'ground_truth', default_value='',
+            description='Judge CSV of map-frame victim positions; required with scoring:=true',
         ),
         DeclareLaunchArgument(
             'camera_relay', default_value='true', choices=['true', 'false'],
