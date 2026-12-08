@@ -68,6 +68,9 @@ def generate_launch_description():
 
             # TurtleBot configuration
             'model': 'lite',
+            'hd_camera_width': LaunchConfiguration('hd_camera_width'),
+            'hd_camera_height': LaunchConfiguration('hd_camera_height'),
+            'hd_camera_rate': LaunchConfiguration('hd_camera_rate'),
 
             # Zeta room-practice starting position
             'x': '-0.1',
@@ -102,6 +105,18 @@ def generate_launch_description():
             'namespace',
             default_value=EnvironmentVariable('ROBOT_NAMESPACE', default_value='/robotsim1'),
             description='Simulator robot namespace',
+        ),
+        DeclareLaunchArgument(
+            'hd_camera_width', default_value='1280',
+            description='HD RGB image width in pixels',
+        ),
+        DeclareLaunchArgument(
+            'hd_camera_height', default_value='720',
+            description='HD RGB image height in pixels',
+        ),
+        DeclareLaunchArgument(
+            'hd_camera_rate', default_value='7.0',
+            description='HD RGB camera frame rate in Hz',
         ),
         DeclareLaunchArgument(
             'camera_relay', default_value='true', choices=['true', 'false'],
