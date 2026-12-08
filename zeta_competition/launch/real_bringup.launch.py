@@ -12,7 +12,7 @@ from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import (
     DeclareLaunchArgument, ExecuteProcess, GroupAction, IncludeLaunchDescription,
-    LogInfo, OpaqueFunction, RegisterEventHandler,
+    LogInfo, OpaqueFunction, RegisterEventHandler, UnsetEnvironmentVariable,
 )
 from launch.conditions import IfCondition
 from launch.event_handlers import OnProcessExit
@@ -113,9 +113,17 @@ def _setup(context):
         ))
     else:
         pose_log = LogInfo(msg='Zeta: manual initial pose; use 2D Pose Estimate in RViz.')
-    localization = IncludeLaunchDescription(
-        _launch_file('turtlebot4_navigation', 'localization.launch.py'),
-        launch_arguments=localization_args.items(),
+    localization = GroupAction(
+        scoped=True,
+        forwarding=True,
+        actions=[
+            LogInfo(msg='Zeta: unsetting ROS_SUPER_CLIENT for localization only'),
+            UnsetEnvironmentVariable(name='ROS_SUPER_CLIENT'),
+            IncludeLaunchDescription(
+                _launch_file('turtlebot4_navigation', 'localization.launch.py'),
+                launch_arguments=localization_args.items(),
+            ),
+        ],
     )
 
     rviz_config = required_file('rviz_config') if value('rviz') == 'true' else value('rviz_config')
