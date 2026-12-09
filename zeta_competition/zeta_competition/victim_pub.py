@@ -21,7 +21,7 @@ class VictimPublisher(rclpy.node.Node):
     def __init__(self, image_file):
         super().__init__('victim_pub')
         image = cv2.imread(image_file, cv2.IMREAD_COLOR)
-        victim_pub = self.create_publisher(Victim, '/victim', 10)
+        victim_pub = self.create_publisher(Victim, 'victim', 10)
 
         cv_bridge = CvBridge()
         input("press enter to publish.")

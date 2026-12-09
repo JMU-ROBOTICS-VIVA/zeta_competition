@@ -35,13 +35,13 @@ def _setup(context):
     actions = [LogInfo(msg=(
         f'Zeta competition: namespace={namespace}, use_sim_time={str(sim_time).lower()}, '
         f'scoring={str(scoring).lower()}, ROS_DOMAIN_ID={os.environ.get("ROS_DOMAIN_ID", "0")}; '
-        'competition topics: /report_requested and /victim'
+        f'competition topics: {namespace}/report_requested and {namespace}/victim'
     ))]
 
     if not scoring:
         actions.append(Node(
             package='zeta_competition', executable='report_button',
-            namespace='/', output='screen',
+            namespace=namespace, output='screen',
         ))
         return actions
 
@@ -63,7 +63,7 @@ def _setup(context):
         # The scorer provides its own CLICK FOR REPORT button.
         Node(
             package='zeta_competition', executable='zeta_scorer',
-            name='zeta_scorer', namespace='/', output='screen',
+            name='zeta_scorer', namespace=namespace, output='screen',
             arguments=[str(truth_path)],
             parameters=[{'use_sim_time': sim_time}],
         ),

@@ -19,7 +19,7 @@ class ReportButton(object):
         """ Set up the button and the callback. """
         rclpy.init()
         self.node = rclpy.create_node('report_button')
-        self.pub = self.node.create_publisher(Empty, '/report_requested', 10)
+        self.pub = self.node.create_publisher(Empty, 'report_requested', 10)
         master = Tk()
         master.title('Zeta Rescue Report')
         f = Frame(master, height=100, width=240)

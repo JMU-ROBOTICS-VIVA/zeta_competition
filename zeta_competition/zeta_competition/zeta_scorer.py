@@ -28,7 +28,7 @@ class ReportButton(rclpy.node.Node):
 
         group = rclpy.callback_groups.ReentrantCallbackGroup()
 
-        self.create_subscription(Victim, '/victim',
+        self.create_subscription(Victim, 'victim',
                                  self.victim_callback, 10,
                                  callback_group=group)
         # The judge GUI must start even if the simulator is paused.
@@ -36,10 +36,10 @@ class ReportButton(rclpy.node.Node):
             .1, self.run, callback_group=group,
             clock=Clock(clock_type=ClockType.STEADY_TIME))
 
-        self.image_pub = self.create_publisher(Image, '/victim_image', 10)
-        self.victim_pub = self.create_publisher(Marker, '/victim_estimate', 10)
-        self.truth_pub = self.create_publisher(MarkerArray, '/victims_true', 10)
-        self.request_pub = self.create_publisher(Empty, '/report_requested', 10)
+        self.image_pub = self.create_publisher(Image, 'victim_image', 10)
+        self.victim_pub = self.create_publisher(Marker, 'victim_estimate', 10)
+        self.truth_pub = self.create_publisher(MarkerArray, 'victims_true', 10)
+        self.request_pub = self.create_publisher(Empty, 'report_requested', 10)
 
         self.true_victims = self.read_csv_file(true_file)
 
