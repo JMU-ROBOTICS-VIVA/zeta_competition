@@ -33,7 +33,7 @@ def _setup(context):
     sim_time = simulated if clock == 'auto' else clock == 'true'
     scoring = value('scoring') == 'true'
     actions = [LogInfo(msg=(
-        f'Zeta competition: namespace={namespace}, use_sim_time={str(sim_time).lower()}, '
+        f'Zeta competition: namespace={namespace}, bringup_use_sim_time={str(sim_time).lower()}, '
         f'scoring={str(scoring).lower()}, ROS_DOMAIN_ID={os.environ.get("ROS_DOMAIN_ID", "0")}; '
         f'competition topics: {namespace}/report_requested and {namespace}/victim'
     ))]
@@ -65,14 +65,8 @@ def _setup(context):
             package='zeta_competition', executable='zeta_scorer',
             name='zeta_scorer', namespace=namespace, output='screen',
             arguments=[str(truth_path)],
-            parameters=[{'use_sim_time': sim_time}],
-        ),
-        Node(
-            package='rviz2', executable='rviz2', name='rviz2_scoring',
-            namespace=namespace, output='screen',
-            arguments=['-d', str(pkg / 'rviz' / 'final_scoring.rviz')],
-            parameters=[{'use_sim_time': sim_time}],
-            remappings=[('/tf', 'tf'), ('/tf_static', 'tf_static')],
+            # The scorer does not require simulation time.
+            parameters=[{'use_sim_time': False}],
         ),
     ])
     return actions
@@ -86,11 +80,11 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             'use_sim_time', default_value='auto', choices=['auto', 'true', 'false'],
-            description='Auto selects the clock from the robot namespace.',
+            description='Bringup clock (for status logging); judge GUI uses wall time.',
         ),
         DeclareLaunchArgument(
             'scoring', default_value='false', choices=['true', 'false'],
-            description='Start the scorer and a separate scoring RViz instead of the simple report button.',
+            description='Start the scorer instead of the simple report button.',
         ),
         DeclareLaunchArgument(
             'ground_truth', default_value='',

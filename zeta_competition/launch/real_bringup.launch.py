@@ -17,7 +17,7 @@ from launch.actions import (
 from launch.conditions import IfCondition
 from launch.event_handlers import OnProcessExit
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import EnvironmentVariable, LaunchConfiguration
+from launch.substitutions import EnvironmentVariable, LaunchConfiguration, PythonExpression
 from launch_ros.actions import Node, PushRosNamespace
 from nav2_common.launch import RewrittenYaml
 
@@ -238,6 +238,14 @@ def generate_launch_description():
             description='Relay compressed RGB images locally on the workstation',
         ),
         DeclareLaunchArgument('rviz', default_value='true', choices=['true', 'false']),
-        DeclareLaunchArgument('rviz_config', default_value=str(pkg / 'rviz' / 'zeta.rviz')),
+        DeclareLaunchArgument(
+            'rviz_config',
+            default_value=PythonExpression([
+                repr(str(pkg / 'rviz' / 'final_scoring.rviz')),
+                " if '", LaunchConfiguration('scoring'), "' == 'true' else ",
+                repr(str(pkg / 'rviz' / 'zeta.rviz')),
+            ]),
+            description='Override the RViz configuration selected by scoring',
+        ),
         OpaqueFunction(function=_setup),
     ])

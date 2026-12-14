@@ -6,7 +6,7 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, GroupAction, IncludeLaunchDescription
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import EnvironmentVariable, LaunchConfiguration, PathJoinSubstitution
+from launch.substitutions import EnvironmentVariable, LaunchConfiguration, PathJoinSubstitution, PythonExpression
 
 
 def generate_launch_description():
@@ -25,17 +25,25 @@ def generate_launch_description():
         Path(pkg_jmu_tb4) / 'rviz' / 'map.rviz'
     )
 
+    def select_maze(practice, competition):
+        return PythonExpression([
+            repr(competition),
+            " if '", LaunchConfiguration('maze'),
+            "' == 'competition' else ",
+            repr(practice),
+        ])
+
     # Zeta-specific resources
     world_file = PathJoinSubstitution([
         pkg_zeta,
         'worlds',
-        'room_practice.sdf'
+        select_maze('room_practice.sdf', 'room_competition.sdf')
     ])
 
     map_file = PathJoinSubstitution([
         pkg_zeta,
         'maps',
-        'room_practice.yaml'
+        select_maze('room_practice.yaml', 'room_competition.yaml')
     ])
 
     resource_path = PathJoinSubstitution([
@@ -72,11 +80,11 @@ def generate_launch_description():
             'hd_camera_height': LaunchConfiguration('hd_camera_height'),
             'hd_camera_rate': LaunchConfiguration('hd_camera_rate'),
 
-            # Zeta room-practice starting position
-            'x': '-0.1',
-            'y': '-5.35',
+            # Starting position for the selected maze
+            'x': select_maze('-0.1', '-1.124'),
+            'y': select_maze('-5.35', '-5.330'),
             'z': '0.03',
-            'yaw': '-3.1415926',
+            'yaw': select_maze('-3.1415926', '1.570796'),
 
             # Project-specific views, with safe CS354 fallbacks.
             'rviz': 'true',
@@ -121,6 +129,11 @@ def generate_launch_description():
 
     return LaunchDescription([
         DeclareLaunchArgument(
+            'maze', default_value='practice',
+            choices=['practice', 'competition'],
+            description='Select the Zeta maze',
+        ),
+        DeclareLaunchArgument(
             'namespace',
             default_value=EnvironmentVariable('ROBOT_NAMESPACE', default_value='/robotsim1'),
             description='Simulator robot namespace',
@@ -142,8 +155,12 @@ def generate_launch_description():
             description='Show judge scoring and scoring RViz instead of the simple report button',
         ),
         DeclareLaunchArgument(
-            'ground_truth', default_value='',
-            description='Optional judge CSV of map-frame victim positions; default is the practice world',
+            'ground_truth',
+            default_value=select_maze(
+                str(Path(pkg_zeta) / 'config' / 'room_practice_victims.csv'),
+                str(Path(pkg_zeta) / 'config' / 'room_competition_victims.csv'),
+            ),
+            description='Override the judge CSV for the selected maze',
         ),
         DeclareLaunchArgument(
             'camera_relay', default_value='true', choices=['true', 'false'],
@@ -154,8 +171,13 @@ def generate_launch_description():
             description='Gazebo GUI configuration for Zeta Rescue'
         ),
         DeclareLaunchArgument(
-            'rviz_config', default_value=default_rviz,
-            description='RViz configuration for Zeta Rescue'
+            'rviz_config',
+            default_value=PythonExpression([
+                repr(str(Path(pkg_zeta) / 'rviz' / 'final_scoring.rviz')),
+                " if '", LaunchConfiguration('scoring'), "' == 'true' else ",
+                repr(default_rviz),
+            ]),
+            description='Override the RViz configuration selected by scoring'
         ),
         simulation,
         relay,
