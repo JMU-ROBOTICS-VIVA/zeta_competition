@@ -18,7 +18,7 @@ from launch.conditions import IfCondition
 from launch.event_handlers import OnProcessExit
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import EnvironmentVariable, LaunchConfiguration, PythonExpression
-from launch_ros.actions import Node, PushRosNamespace
+from launch_ros.actions import Node, PushRosNamespace, SetParameter
 from nav2_common.launch import RewrittenYaml
 
 
@@ -188,13 +188,19 @@ def _setup(context):
             return [LogInfo(msg='Zeta: localization check failed; Nav2 NOT started.')]
         return [
             LogInfo(msg='Zeta: localization ready; starting JMU Nav2 wrapper.'),
-            IncludeLaunchDescription(
-                _launch_file('jmu_tb4_cs354', 'nav2.launch.py'),
-                launch_arguments={
-                    'namespace': namespace,
-                    'use_sim_time': 'false',
-                    'params_file': nav_params,
-                }.items(),
+            GroupAction(
+                actions=[
+                    # Temporary supervised startup diagnostic; preserve bond monitoring.
+                    SetParameter(name="bond_timeout", value=10.0),
+                    IncludeLaunchDescription(
+                        _launch_file('jmu_tb4_cs354', 'nav2.launch.py'),
+                        launch_arguments={
+                            'namespace': namespace,
+                            'use_sim_time': 'false',
+                            'params_file': nav_params,
+                        }.items(),
+                    ),
+                ],
             ),
         ]
 

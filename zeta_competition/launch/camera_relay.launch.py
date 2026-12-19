@@ -26,6 +26,7 @@ def _setup(context):
             executable='relay',
             namespace=namespace,
             name='camera_relay',
+            parameters=[{'lazy': True}],
             arguments=[
                 f'{namespace}/oakd/rgb/image_raw/compressed',
                 f'{namespace}/local_camera/image_raw/compressed',
